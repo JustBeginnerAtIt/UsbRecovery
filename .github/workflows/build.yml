@@ -32,6 +32,7 @@ jobs:
             --name UsbRecovery `
             --input target `
             --main-jar flash-recovery-1.0-SNAPSHOT.jar `
+            --main-class com.example.MainClass `
             --type app-image
 
       - name: Zip app
