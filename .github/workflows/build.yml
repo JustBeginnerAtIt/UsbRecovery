@@ -1,0 +1,46 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+
+  build-windows:
+
+    runs-on: windows-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build JAR
+        run: mvn clean package
+
+      - name: Create portable app
+        run: |
+          jpackage `
+            --name UsbRecovery `
+            --input target `
+            --main-jar usb-recovery-1.0.jar `
+            --type app-image `
+            --win-console false
+
+      - name: Zip app
+        run: |
+          powershell Compress-Archive UsbRecovery UsbRecovery.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UsbRecovery-Windows
+          path: UsbRecovery.zip
