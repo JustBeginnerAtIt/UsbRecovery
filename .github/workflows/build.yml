@@ -32,8 +32,7 @@ jobs:
             --name UsbRecovery `
             --input target `
             --main-jar usb-recovery-1.0.jar `
-            --type app-image `
-            --win-console
+            --type app-image
 
       - name: Zip app
         run: |
